@@ -121,8 +121,8 @@ impl MintInit for MintAccount {
 
 pub struct TokenAccount;
 
-impl AccountCheck for TokenAccount {
-    fn check(account: &AccountInfo) -> Result<(), ProgramError> {
+impl TokenAccount {
+    pub fn check(account: &AccountInfo) -> Result<(), ProgramError> {
         if !account.is_owned_by(&pinocchio_token::ID) {
             return Err(PinocchioError::InvalidOwner.into());
         }
@@ -219,8 +219,8 @@ impl AssociatedTokenAccount {
 
 pub struct ProgramAccount;
 
-impl AccountCheck for ProgramAccount {
-    fn check(account: &AccountInfo) -> Result<(), ProgramError> {
+impl ProgramAccount {
+    pub fn check(account: &AccountInfo) -> Result<(), ProgramError> {
         if !account.is_owned_by(&crate::ID) {
             return Err(PinocchioError::InvalidOwner.into());
         }
@@ -273,8 +273,8 @@ pub trait AccountClose {
     fn close(account: &AccountInfo, destination: &AccountInfo) -> ProgramResult;
 }
 
-impl AccountClose for ProgramAccount {
-    fn close(account: &AccountInfo, destination: &AccountInfo) -> ProgramResult {
+impl ProgramAccount {
+    pub fn close(account: &AccountInfo, destination: &AccountInfo) -> ProgramResult {
         {
             let mut data = account.try_borrow_mut_data()?;
             data[0] = 0xff;
